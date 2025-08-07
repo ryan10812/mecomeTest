@@ -1,0 +1,84 @@
+
+
+// 連結HTML
+
+function doGet(){
+  var html=HtmlService.createTemplateFromFile("DataTable");
+  var check=html.evaluate();
+  var show =check.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return show;
+}
+
+
+// 抓整列資料
+function getData()  { 
+var activeSheet= SpreadsheetApp.getActiveSpreadsheet();
+var sheetNO= activeSheet.getSheetByName('index');  //改成您的試算表名稱
+var dataT = sheetNO.getDataRange().getValues();  
+
+// 第一列(欄位名稱)的資料不要抓進去
+return values = dataT.slice(1);
+}
+
+
+function searchTitle(){
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[1];  // 抓第2個工作表
+  var lastCol = sheet.getLastColumn();
+  var range = sheet.getRange(1, 1, 1, lastCol);  
+  var values = range.getValues();
+  return(values);
+}
+
+// 搜尋試算表裡頭的內容
+
+function search(searchtext)  { 
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[1];  // 抓第2個工作表
+  var lastCol = sheet.getLastColumn();
+  var lastRow = sheet.getLastRow();
+  var range = sheet.getRange(2, 1, lastRow, lastCol);  
+  var values = range.getValues();
+  var ar = [];
+    values.forEach(function(f) {
+      // 也可以寫f.indexOf(searchText) != -1
+      // 找不到searchText => indexOf(searchText)回傳 -1
+      // ~ -1 = 0
+      // if(0) > 不做事
+    if (~f.indexOf(searchtext)) {
+      ar.push(f);
+    }
+  });
+  return ar;
+
+
+}
+
+
+
+// 新增資料到試算表
+
+function addData(rowData){
+    //抓時間 
+  var currentDate=new Date();
+    // 取得目前的試算表檔案
+  var ss=SpreadsheetApp.getActiveSpreadsheet();
+    // 抓試算表名稱
+    // 請輸入您的試算表名稱在這裡
+  var ws=ss.getSheetByName("comment");
+    //插入資料
+  ws.appendRow([currentDate, rowData.drugName, rowData.comments, rowData.name, rowData.phone]);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
